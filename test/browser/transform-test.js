@@ -9,7 +9,7 @@
 // `_:name` and resolved against the XHTML namespace — the uniform
 // output is the whole point of the spec.
 
-import { Transform } from 'fauxslt';
+import { Transform } from '@methodandstructure/fauxslt';
 
 // sets up namespace mapping based on `document.documentElement`,
 // plus some sane defaults; Does The Right Thing™ with (non-X)HTML.

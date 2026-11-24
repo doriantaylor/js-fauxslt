@@ -158,10 +158,9 @@
   reflect this specification.
 */
 
-import MARKUP from 'markup-mixup';
+import MARKUP from '@methodandstructure/markup-mixup';
 import { Template } from './template.js';
-import { NamespaceMap, DEFAULT_PREFIX, defaultNamespaceURI }
-from './namespaces.js';
+import { NamespaceMap, DEFAULT_PREFIX, defaultNamespaceURI } from './namespaces.js';
 import { Context } from './context.js';
 import { isDefaultNamespaced, rewriteExpression } from './expressions.js';
 

@@ -8,9 +8,9 @@ importers:
 
   .:
     dependencies:
-      markup-mixup:
-        specifier: file:../js-markup-mixup
-        version: file:../js-markup-mixup
+      '@methodandstructure/markup-mixup':
+        specifier: ^0.0.1
+        version: 0.0.1
     devDependencies:
       '@playwright/test':
         specifier: ^1.64.1
@@ -185,6 +185,9 @@ packages:
     engines: {node: '>=18'}
     cpu: [x64]
     os: [win32]
+
+  '@methodandstructure/markup-mixup@0.0.1':
+    resolution: {integrity: sha512-2K/bQOgPrf2S7JIA6x8f9MLKSEwqNiXg8u5xBcuv+sX/BSnV9AkF55f200scjTr1Mu6gYRHtHIN0TNUNzyUdCA==}
 
   '@peggyjs/from-mem@4.0.0':
     resolution: {integrity: sha512-JrTyhN5Vo2K3Ktz+bTTpt7ueL6PRG/11xhW7BdSK2TaJIbxSJpRk10TLn+4eBPQUCtrkQeYAg0MlVrc9QZMFEg==}
@@ -375,10 +378,6 @@ packages:
 
   json-schema-traverse@1.0.0:
     resolution: {integrity: sha512-NM8/P9n3XjXhIZn1lLhkFaACTOURQXjWhV4BA/RnOv8xvgqtqpAX9IO4mRQxSx1Rlo4tqzeqb0sOlruaOy3dug==}
-
-  markup-mixup@file:../js-markup-mixup:
-    resolution: {directory: ../js-markup-mixup, type: directory}
-    engines: {node: '>=18'}
 
   merge-stream@2.0.0:
     resolution: {integrity: sha512-abv/qOcuPfk3URPfDzmZU1LKmuw8kT+0nIHvKrKgFrwifol/doWcdA4ZqsWQ8ENrFKkd67Mfpo/LovbIUsbt3w==}
@@ -631,6 +630,8 @@ snapshots:
   '@esbuild/win32-x64@0.28.2':
     optional: true
 
+  '@methodandstructure/markup-mixup@0.0.1': {}
+
   '@peggyjs/from-mem@4.0.0':
     dependencies:
       semver: 7.8.5
@@ -825,8 +826,6 @@ snapshots:
   isexe@2.0.0: {}
 
   json-schema-traverse@1.0.0: {}
-
-  markup-mixup@file:../js-markup-mixup: {}
 
   merge-stream@2.0.0: {}
 

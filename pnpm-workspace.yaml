@@ -4,3 +4,5 @@ allowBuilds:
 # standalone projects (per its own guidance). this is a trust
 # declaration, not a workspace: esbuild's postinstall is allowed;
 # nothing else is.
+minimumReleaseAgeExclude:
+  - '@methodandstructure/markup-mixup@0.0.1'

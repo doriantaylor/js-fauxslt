@@ -144,8 +144,8 @@ test('the README example transform produces identical output in XHTML', async ({
   // resolve
   await page.addScriptTag({ type: 'importmap', content:
     JSON.stringify({ imports: {
-      'fauxslt': '/dist/fauxslt.js',
-      'markup-mixup': '/node_modules/markup-mixup/markup-mixup.js',
+        '@methodandstructure/fauxslt': '/dist/fauxslt.js',
+        '@methodandstructure/markup-mixup': '/node_modules/@methodandstructure/markup-mixup/src/markup-mixup.js',
     } }) });
   await page.addScriptTag({ type: 'module',
     url: '/test/browser/transform-test.js' });

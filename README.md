@@ -102,9 +102,6 @@ argument. The context provides access to the current node, the
 parameter set, and methods for things like selecting and testing
 nodes, dereferencing documents, and applying subsequent templates.
 
-Because the `Context` is an explicit argument — not a `this`-binding —
-arrow functions work as template bodies.
-
 ### Return Values
 
 Template body functions are expected to behave as pure functions: they

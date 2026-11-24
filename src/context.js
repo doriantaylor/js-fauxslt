@@ -141,7 +141,8 @@ export class Context {
     }
 
     /**
-     * Does what it says on the tin.
+     * Does what it says on the tin. Part of this class rather than
+     * `Transform` because it needs access to `this.doc`.
      *
      * @param {string | XPathExpression} expression
      *  The XPath expression in question
@@ -154,6 +155,7 @@ export class Context {
         const prefix = this.registry.effectiveDefaultPrefix(this.doc);
         const string = prefix ?
               rewriteExpression(expression, prefix) : expression;
+        // window.console.log(expression, string);
 
         return this.registry.compiledExpression(string, this.doc);
     }
@@ -269,8 +271,10 @@ export class Context {
             for (let i = 0; i < r.snapshotLength; i++)
                 nodes.push(r.snapshotItem(i));
         }
-        else if (typeof expression.nodeType === 'number')
+        else if (typeof expression.nodeType === 'number') {
+            // window.console.log(`explicit node for mode ${mode}:`, expression);
             nodes = [expression];
+        }
         else if (Array.isArray(expression) ||
                  (typeof NodeList !== 'undefined' &&
                   expression instanceof NodeList) ||
@@ -291,7 +295,10 @@ export class Context {
                 throw new TypeError('applyTemplates(): not a node: ' +
                                     String(n));
 
-        const m = typeof mode === 'undefined' ? this.mode : mode;
+        // the template mode should not propagate except  built-in
+        mode ||= null;
+
+        // now harvest the results
         const results = [];
         for (const n of nodes) {
             /*
@@ -302,15 +309,16 @@ export class Context {
               children (like the built-in rule would), non-elements
               produce nothing.
             */
-            const t = this.registry.getMatchingTemplate(n, m);
+            const t = this.registry.getMatchingTemplate(n, mode);
             // this is the same on both branches
-            const p = Object.assign({}, this.params, params);
+            const p = Object.assign({}, this.params, (params || {}));
             if (t) {
+                // window.console.log(t);
                 /*
                   fresh Context per node: params merge incoming over
                   current, mode inherited
                 */
-                const ctx = new Context(this.registry, n, p, m);
+                const ctx = new Context(this.registry, n, p, mode);
                 const result = t.fn(ctx);
                 if (result === null || typeof result === 'undefined') continue;
                 /*
@@ -320,11 +328,10 @@ export class Context {
                   semantics — e.g. the built-in * body over an element
                   whose every child drops)
                 */
-                if (Array.isArray(result))
-                    for (const r of result) results.push(r);
+                if (Array.isArray(result)) results.push(...result);
                 else results.push(result);
             }
-            else if (n.nodeType in [1, 9, 11]) {
+            else if ([1, 9, 11].includes(n.nodeType)) {
                 /*
                   fallback: recurse into children, per the built-in
                   element rule's shape. the recursion results are
@@ -334,17 +341,21 @@ export class Context {
                   semantics.  null-on-empty (the current contract)
                   must not reach the spread at all, hence the guard
                 */
-                const ctx = new Context(this.registry, n, p, m);
-                const kids = ctx.applyTemplates();
-                // window.console.log(m, kids);
+                const ctx = new Context(this.registry, n, p, mode);
+                const kids = ctx.applyTemplates(null, null, mode);
+                // window.console.log(mode, n.nodeName, kids);
                 if (kids) results.push(...kids);
             }
             // non-elements with no template: dropped
+            // else {
+            //     window.console.log('non-matching non-element', n);
+            // }
         }
 
         // null — not [] — when nothing was netted: falsy, so the
         // `applyTemplates(...) || fallback` idiom works
-        return results.length ? results : null;
+        return results.length ? results.length === 1 ?
+            results[0] : results : null;
     }
 
     // invoke a named template with the current node as context

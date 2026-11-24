@@ -1,6 +1,6 @@
 {
   "name": "fauxslt",
-  "version": "1.0.0",
+  "version": "0.0.1",
   "description": "A basic template processor with XSLT-like behaviour",
   "keywords": [
     "template",

@@ -163,7 +163,7 @@ import { Template } from './template.js';
 import { NamespaceMap, DEFAULT_PREFIX, defaultNamespaceURI }
 from './namespaces.js';
 import { Context } from './context.js';
-import { isDefaultNamespaced } from './expressions.js';
+import { isDefaultNamespaced, rewriteExpression } from './expressions.js';
 
 // the qualified name to emit for an identity-copied element. the
 // HTML parser reports tagName/nodeName UPPERCASED and localName
@@ -210,16 +210,7 @@ export class Transform {
 
     // the default element rule: recurse into children only.
     // attributes are NOT copied — per §5.8.
-    static #builtinElement = function (ctx) {
-        return ctx.applyTemplates();
-    };
-
-    // the default root rule: same body as the element rule (§5.8
-    // gives / and * the same body), but registered separately so
-    // their priorities stay distinct (Template.getPriority takes
-    // the max across branches; a combined */ union would compute
-    // priority 0 and beat bare-name user templates on ties).
-    static #builtinRoot = function (ctx) {
+    static #builtinParent = function (ctx) {
         return ctx.applyTemplates();
     };
 
@@ -377,9 +368,8 @@ export class Transform {
         // and root bodies for the shallow-copy form and preserves
         // comments and PIs.
         this.registerMatch('*', identity ?
-                           Transform.#identityElement : Transform.#builtinElement);
-        this.registerMatch('/', identity ?
-                           Transform.#identityElement : Transform.#builtinRoot);
+                           Transform.#identityElement : Transform.#builtinParent);
+        this.registerMatch('/', Transform.#builtinParent);
         this.registerMatch('text()', Transform.#builtinText);
         this.registerMatch('comment()', identity ?
                            Transform.#identityComment : Transform.#builtinComment);
@@ -424,6 +414,7 @@ export class Transform {
     // same cache for select()/test(); the per-document resolver
     // lives in #getExpression.
     compiledExpression (string, doc) {
+        // XXX what the hell is the point of this?
         return this.#getExpression(string, doc);
     }
 
@@ -736,6 +727,7 @@ export class Transform {
         let set = this.#matches.get(node);
         if (!set) {
             set = this.#computeMatches(node);
+            // window.console.log(node.ownerDocument || node, set);
             this.#matches.set(node, set);
         }
         if (!set.size) return [];
@@ -768,6 +760,7 @@ export class Transform {
         const spec = ctx.applyTemplates(node, null, mode);
 
         // window.console.log('transform called');
+        // window.console.log(spec);
 
         // if nothing is matched then we remove the node
         if (!spec || (Array.isArray(spec) && !spec.length)) {

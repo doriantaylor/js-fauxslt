@@ -29,6 +29,7 @@
         "src/"
     ],
     "scripts": {
+        "serve": "serve -l 3721 .",
         "build:parser": "peggy --format es -o src/xpath-pattern.js src/xpath-pattern.peggy",
         "build:bundle": "esbuild src/index.js --bundle --format=esm --external:@methodandstructure/markup-mixup --outfile=dist/fauxslt.js",
         "build:minify": "esbuild src/index.js --bundle --format=esm --external:@methodandstructure/markup-mixup --minify --outfile=dist/fauxslt.min.js",

@@ -295,8 +295,9 @@ export class Context {
                 throw new TypeError('applyTemplates(): not a node: ' +
                                     String(n));
 
-        // the template mode should not propagate except  built-in
-        mode ||= null;
+        // inherit this Context's mode unless the caller overrides it;
+        // `||=` would flatten the inherited mode to null instead
+        if (typeof mode === 'undefined') mode = this.mode;
 
         // now harvest the results
         const results = [];
@@ -354,8 +355,7 @@ export class Context {
 
         // null — not [] — when nothing was netted: falsy, so the
         // `applyTemplates(...) || fallback` idiom works
-        return results.length ? results.length === 1 ?
-            results[0] : results : null;
+        return results.length ? results : null;
     }
 
     // invoke a named template with the current node as context
